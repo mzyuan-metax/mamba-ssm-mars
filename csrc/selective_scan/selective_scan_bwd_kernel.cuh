@@ -536,7 +536,7 @@ template<typename input_t, typename weight_t>
 void selective_scan_bwd_cuda(SSMParamsBwd &params, cudaStream_t stream) {
 
     #ifndef USE_ROCM
-        // Mars X201 (htcore1000) has 64-lane hardware warps and the SDK CUB
+        // Mars GPU (htcore1000) has 64-lane hardware warps and the SDK CUB
         // sets CUB_WARP_THREADS=64, so cub::BlockLoad/BlockStore/BlockExchange
         // with WARP_TRANSPOSE algorithms require BLOCK_THREADS % 64 == 0.
         // The 32-thread launch configs below are bumped to 64 threads (kNItems
