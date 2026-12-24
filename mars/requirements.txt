@@ -1,0 +1,21 @@
+# mamba-ssm-mars 依赖清单（单一事实源，精确版本锁定）
+# 口径：真机验证环境实测版本；torch / triton / causal-conv1d 为 mars 栈生态
+# 预编译 wheel（离线安装，见 mars/scripts/install_deps.sh）。
+# 构建工具链（HPCC SDK + cu-bridge）属环境级前置，不在此列（见 AGENTS.md 构建节）。
+
+# --- 运行依赖 ---
+torch==2.13.1+torch2.13.1.hpcc3.10.2.6
+triton==3.6.0+mars3.10.2.6
+causal-conv1d==1.7.0          # 融合 MambaInnerFn 路径（>= 1.6 新 API 约定已适配）
+einops==0.8.2
+transformers==4.38.2          # MambaLMHeadModel 生成路径（GenerationMixin）
+numpy==2.5.5
+
+# --- 测试依赖 ---
+pytest==9.2.0
+
+# --- 构建依赖（wheel 构建时需要）---
+ninja==1.13.2                 # 必须在 PATH（缺失则回退慢速 distutils 后端）
+packaging==26.4
+setuptools==84.2.1
+wheel==0.48.0
