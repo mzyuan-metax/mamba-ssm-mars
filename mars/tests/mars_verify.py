@@ -1,8 +1,17 @@
-# Mars X201 extended verification for mamba_ssm 2.2.4 (mars port).
+# Extended verification for mamba_ssm (mars port) on a real Mars GPU.
 # Covers: selective_scan fwd/bwd in fp32/fp16/bf16 (incl. multi-chunk seqlen),
 # causal_conv1d (external causal-conv1d-mars pkg) fwd/update, and end-to-end
-# Mamba / Mamba2 module fwd+bwd. Usage:
-#   CUDA_VISIBLE_DEVICES=0 python mars_verify.py
+# Mamba / Mamba2 module fwd+bwd.
+#
+# 运行条件：真机 Mars GPU、已安装本仓 wheel 的 Python 环境、目标卡空闲；
+# 必须 export HPCC_PATH（Mars 版 torch USE_HPCC 门控；本文件在 import torch
+# 之前自动 setdefault）。Usage:
+#   CUDA_VISIBLE_DEVICES=<卡号> python mars/tests/mars_verify.py
+#   或一键 bash mars/tests/run_all.sh
+import os
+
+os.environ.setdefault("HPCC_PATH", "/opt/hpcc")
+
 import math
 import sys
 import torch

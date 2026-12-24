@@ -1,4 +1,12 @@
 # Stage-by-stage divergence diagnostic for test_mamba_inner_fn[False-False-128].
+# 运行条件：真机 Mars GPU、已安装本仓 wheel 与 causal-conv1d 的环境；
+# 必须 export HPCC_PATH（Mars 版 torch USE_HPCC 门控；本文件在 import torch
+# 之前自动 setdefault）。Usage:
+#   CUDA_VISIBLE_DEVICES=<卡号> python mars/tests/mars_diag_inner.py
+import os
+
+os.environ.setdefault("HPCC_PATH", "/opt/hpcc")
+
 import torch
 import torch.nn.functional as F
 from einops import rearrange
