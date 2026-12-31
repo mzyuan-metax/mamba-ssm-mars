@@ -66,11 +66,12 @@ Copyable prompt (concise) covering environment detection → build → install �
 Build and verify mamba-ssm-mars on a Mars HTHPCC real-card machine:
 1. export CUDA_HOME=$HOME/fa-cudir HPCC_PATH=/opt/hpcc; add cu-bridge and SDK bin to PATH
 2. bash mars/scripts/install_deps.sh <wheelhouse-dir>   # offline dependency install
-3. MAMBA_FORCE_BUILD=TRUE MAMBA_LOCAL_VERSION=mars3.10.2.6torch2.13 python setup.py bdist_wheel -d dist
+3. MAMBA_FORCE_BUILD=TRUE python setup.py bdist_wheel -d dist
 4. pip install dist/mamba_ssm-*.whl
 5. export HPCC_PATH=/opt/hpcc; CUDA_VISIBLE_DEVICES=<free-card> bash mars/tests/run_all.sh
 ```
 
+Version identifier (optional build stamp): see [AGENTS.md](AGENTS.md) §1.
 Full version and constraints: [mars/PROMPT.md](mars/PROMPT.md).
 
 ## 5. Build

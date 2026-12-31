@@ -64,11 +64,12 @@ mamba-ssm 提供 Mamba / Mamba-2 选择性状态空间序列建模（Linear-Time
 在 Mars HTHPCC 真机上编译验证 mamba-ssm-mars：
 1. export CUDA_HOME=$HOME/fa-cudir HPCC_PATH=/opt/hpcc，PATH 加入 cu-bridge 与 SDK bin
 2. bash mars/scripts/install_deps.sh <wheelhouse目录>   # 离线依赖安装
-3. MAMBA_FORCE_BUILD=TRUE MAMBA_LOCAL_VERSION=mars3.10.2.6torch2.13 python setup.py bdist_wheel -d dist
+3. MAMBA_FORCE_BUILD=TRUE python setup.py bdist_wheel -d dist
 4. pip install dist/mamba_ssm-*.whl
 5. export HPCC_PATH=/opt/hpcc; CUDA_VISIBLE_DEVICES=<空闲卡> bash mars/tests/run_all.sh
 ```
 
+版本标识见 [AGENTS.md](AGENTS.md) §1。
 完整版与约束见 [mars/PROMPT.md](mars/PROMPT.md)。
 
 ## 5. 编译
